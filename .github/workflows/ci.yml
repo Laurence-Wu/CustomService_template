@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          - templates/restaurant
+          - templates/appointment-service
+          - portfolio
+    defaults:
+      run:
+        working-directory: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: ${{ matrix.project }}/package-lock.json
+
+      - run: npm ci
+
+      # Only the portfolio has a contact backend this milestone. DEPLOY_ENV=ci forces the mock
+      # mail transport (see src/lib/contact/mailer.ts's resolveMailMode) so CI can never send a
+      # real email; the Turnstile keys are Cloudflare's official always-pass test pair.
+      - name: Set up portfolio env files
+        if: matrix.project == 'portfolio'
+        run: |
+          cat <<'EOF' > .env
+          PUBLIC_SITE_URL=https://example.com
+          PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA
+          PUBLIC_RESTAURANT_DEMO_URL=https://example.com/restaurant-demo
+          PUBLIC_SERVICE_DEMO_URL=https://example.com/service-demo
+          EOF
+          cat <<'EOF' > .dev.vars
+          TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+          RESEND_API_KEY=ci-not-used-in-mock-mode
+          CONTACT_TO_EMAIL=owner@example.com
+          CONTACT_FROM_EMAIL=noreply@example.com
+          CONTACT_SUBJECT_PREFIX=[Audit request]
+          DEPLOY_ENV=ci
+          EOF
+
+      - name: Install Playwright's Chromium
+        run: npx playwright install --with-deps chromium
+
+      - run: npm run validate:full
