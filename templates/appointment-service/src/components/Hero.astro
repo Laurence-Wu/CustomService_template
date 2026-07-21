@@ -1,0 +1,65 @@
+---
+import { siteConfig } from '../config/site.config';
+---
+
+<section class="hero">
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <h1>{siteConfig.businessName}</h1>
+      <p class="hero__tagline">{siteConfig.shortDescription}</p>
+      <div class="hero__actions">
+        <a class="button button--primary" href={siteConfig.primaryCallToAction.href}>
+          {siteConfig.primaryCallToAction.label}
+        </a>
+        <a class="button button--secondary" href="/services">See services &amp; prices</a>
+      </div>
+    </div>
+    <img
+      src="/images/hero-barber-cutting.jpg"
+      alt="A barber cutting a customer's hair with scissors and a comb"
+      width="1280"
+      height="853"
+      loading="eager"
+      class="hero__image"
+    />
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: var(--space-6);
+  }
+
+  .hero__inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+    align-items: center;
+  }
+
+  .hero__tagline {
+    font-size: var(--font-size-md);
+    color: var(--color-muted);
+    max-width: 40ch;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+  }
+
+  .hero__image {
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    width: 100%;
+    height: auto;
+  }
+
+  @media (min-width: 55rem) {
+    .hero__inner {
+      grid-template-columns: 3fr 2fr;
+    }
+  }
+</style>

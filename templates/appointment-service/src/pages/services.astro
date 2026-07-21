@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ServiceList from '../components/ServiceList.astro';
+import { siteConfig } from '../config/site.config';
+
+const title = `Services & Prices | ${siteConfig.businessName}`;
+const description = `The full service list and starting prices at ${siteConfig.businessName}.`;
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="section">
+    <div class="container">
+      <h1>Services &amp; prices</h1>
+      <p class="field-hint">
+        Prices shown are starting prices — ask at booking if you're unsure which service fits.
+      </p>
+      <ServiceList services={siteConfig.services} />
+    </div>
+  </section>
+</BaseLayout>

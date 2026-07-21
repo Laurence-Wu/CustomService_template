@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../config/site.config';
+
+const credits = [
+  {
+    file: 'Hero and social preview photo',
+    title: 'Barber cutting hair',
+    url: 'https://commons.wikimedia.org/wiki/File:Barber_cutting_hair_(3749541180).jpg',
+    author: 'Greg Willis',
+    license: 'CC BY-SA 2.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0',
+  },
+  {
+    file: 'Gallery / "the shop" photo',
+    title: 'A cozy well-worn neighborhood barbershop',
+    url: 'https://commons.wikimedia.org/wiki/File:DFC_2472_A_cozy_well-worn_neighborhood_barbershop_open_late_with_a_barber_at_work_among_mismatched_chairs_mirrors_and_hanging_portraits.jpg',
+    author: 'PattayaPatrol',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  {
+    file: 'Gallery photo',
+    title: 'Vintage red barber chairs',
+    url: 'https://commons.wikimedia.org/wiki/File:DSCF1083_Vintage_red_barber_chairs_in_a_rustic_wooden_shop_waiting_for_the_next_customer.jpg',
+    author: 'PattayaPatrol',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  {
+    file: 'Gallery photo',
+    title: "Antique barber's tools",
+    url: 'https://commons.wikimedia.org/wiki/File:Antique_barber%27s_tools_(42952164200).jpg',
+    author: 'Thomas Quine',
+    license: 'CC BY 2.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  {
+    file: 'Gallery photo',
+    title: 'Barber cutting hair with comb',
+    url: 'https://commons.wikimedia.org/wiki/File:Barber_cutting_hair_with_comb._Back_view_of_young_man_in_barber_shop.jpg',
+    author: 'Nenad Stojkovic',
+    license: 'CC BY 2.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
+  },
+];
+---
+
+<BaseLayout
+  title={`Photo credits | ${siteConfig.businessName}`}
+  description="Attribution for the photographs used on this site."
+>
+  <section class="section">
+    <div class="container container--narrow">
+      <h1>Photo credits</h1>
+      <p>
+        This is a template demo site. Its photographs are real, properly licensed photos from
+        Wikimedia Commons, stored locally rather than hotlinked. Attribution for each is below, as
+        required by the Creative Commons license each photo was published under.
+      </p>
+      <ul>
+        {
+          credits.map((credit) => (
+            <li>
+              {credit.file}: <q>{credit.title}</q> by {credit.author}, licensed under{' '}
+              <a href={credit.licenseUrl}>{credit.license}</a>.{' '}
+              <a href={credit.url}>Source on Wikimedia Commons</a>.
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

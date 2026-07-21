@@ -1,0 +1,107 @@
+---
+const navItems = [
+  { href: '/', label: 'Home' },
+  { href: '/services', label: 'Services' },
+  { href: '/#gallery', label: 'Gallery' },
+  { href: '/#reviews', label: 'Reviews' },
+  { href: '/#faq', label: 'FAQ' },
+  { href: '/#contact', label: 'Contact' },
+];
+---
+
+<nav aria-label="Primary" class="nav">
+  <ul class="nav-list nav-list--desktop">
+    {
+      navItems.map((item) => (
+        <li>
+          <a href={item.href}>{item.label}</a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <!-- No JavaScript required: <details>/<summary> is a native, keyboard-operable disclosure widget. -->
+  <details class="nav-mobile">
+    <summary class="nav-mobile__toggle">
+      <span class="visually-hidden">Toggle menu</span>
+      <span aria-hidden="true">Menu</span>
+    </summary>
+    <ul class="nav-list nav-list--mobile">
+      {
+        navItems.map((item) => (
+          <li>
+            <a href={item.href}>{item.label}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </details>
+</nav>
+
+<style>
+  .nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: var(--space-4);
+  }
+
+  .nav-list a {
+    color: var(--color-secondary);
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .nav-list a:hover,
+  .nav-list a:focus-visible {
+    color: var(--color-primary);
+  }
+
+  .nav-mobile {
+    display: none;
+  }
+
+  .nav-mobile__toggle {
+    cursor: pointer;
+    list-style: none;
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-2) var(--space-3);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-weight: 600;
+  }
+
+  .nav-mobile__toggle::-webkit-details-marker {
+    display: none;
+  }
+
+  .nav-mobile .nav-list--mobile {
+    flex-direction: column;
+    gap: var(--space-2);
+    position: absolute;
+    right: var(--space-3);
+    margin-top: var(--space-2);
+    background: var(--color-surface);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    padding: var(--space-3);
+  }
+
+  @media (max-width: 55rem) {
+    .nav-list--desktop {
+      display: none;
+    }
+    .nav-mobile {
+      display: block;
+    }
+  }
+</style>

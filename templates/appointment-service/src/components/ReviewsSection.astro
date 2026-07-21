@@ -1,0 +1,53 @@
+---
+import type { Review } from '../config/site.schema';
+
+export interface Props {
+  reviews: Review[];
+}
+const { reviews } = Astro.props;
+---
+
+{
+  reviews.length > 0 ? (
+    <ul class="reviews-list">
+      {reviews.map((review) => (
+        <li class="review-card">
+          <p>&ldquo;{review.text}&rdquo;</p>
+          <p class="review-card__author">
+            {review.authorName}
+            {review.source && <span class="field-hint"> via {review.source}</span>}
+          </p>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p class="field-hint">
+      This is a template demo, so there are no real reviews to show yet — this section is empty on
+      purpose rather than filled with invented ones. Once a real client adds their actual reviews to{' '}
+      <code>reviews.data.ts</code>, they render here automatically.
+    </p>
+  )
+}
+
+<style>
+  .reviews-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--space-4);
+  }
+
+  .review-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-3);
+  }
+
+  .review-card__author {
+    font-weight: 600;
+    margin: var(--space-2) 0 0;
+  }
+</style>

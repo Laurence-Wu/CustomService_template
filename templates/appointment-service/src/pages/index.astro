@@ -1,0 +1,126 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import TrustSummary from '../components/TrustSummary.astro';
+import ServiceList from '../components/ServiceList.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import TeamIntro from '../components/TeamIntro.astro';
+import Gallery from '../components/Gallery.astro';
+import ReviewsSection from '../components/ReviewsSection.astro';
+import Faq from '../components/Faq.astro';
+import ContactInfo from '../components/ContactInfo.astro';
+import { siteConfig } from '../config/site.config';
+import { buildServiceJsonLd } from '../lib/structured-data';
+
+const featuredServices = siteConfig.services.filter((service) => service.featured);
+
+const trustPoints = [
+  'By appointment or walk-in',
+  'Two chairs, one shop, no chains',
+  'Cash, card, and tap accepted',
+];
+
+const galleryImages = [
+  {
+    src: '/images/gallery-barber-action.jpg',
+    alt: 'A barber cutting hair with a comb, back view',
+    width: 600,
+    height: 899,
+  },
+  {
+    src: '/images/gallery-barber-chairs.jpg',
+    alt: 'Vintage red barber chairs in the shop',
+    width: 960,
+    height: 640,
+  },
+  {
+    src: '/images/gallery-barber-tools.jpg',
+    alt: "A set of antique barber's tools",
+    width: 960,
+    height: 640,
+  },
+];
+
+const faqItems = [
+  {
+    question: 'Do I need an appointment?',
+    answer: 'No — walk-ins are welcome, though booking ahead means less waiting.',
+  },
+  {
+    question: 'What forms of payment do you take?',
+    answer: 'Cash, all major cards, and contactless/tap payment.',
+  },
+  {
+    question: 'Can I request a specific barber?',
+    answer: "Yes — mention it when you book, and we'll do our best to match you up.",
+  },
+  {
+    question: "Do you do kids' haircuts?",
+    answer: 'Yes, see the Kids Haircut service for ages 12 and under.',
+  },
+];
+
+const jsonLd = buildServiceJsonLd(siteConfig);
+---
+
+<BaseLayout title={siteConfig.seo.title} description={siteConfig.seo.description} jsonLd={jsonLd}>
+  <Hero />
+
+  <section class="section">
+    <div class="container">
+      <TrustSummary points={trustPoints} />
+    </div>
+  </section>
+
+  <section class="section section--muted">
+    <div class="container">
+      <h2>Popular services</h2>
+      <ServiceList services={featuredServices} />
+      <p><a href="/services">See all services &amp; prices &rarr;</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>How it works</h2>
+      <ProcessSteps steps={siteConfig.process} />
+    </div>
+  </section>
+
+  <section class="section section--muted">
+    <div class="container">
+      <TeamIntro
+        heading="The shop"
+        body="Steady Hands is a small, two-chair barbershop — not a chain. Whoever's in the chair takes the time to get the cut right, whether that's a quick trim or the full hot towel treatment."
+      />
+    </div>
+  </section>
+
+  <section class="section" id="gallery">
+    <div class="container">
+      <h2>Gallery</h2>
+      <Gallery images={galleryImages} />
+    </div>
+  </section>
+
+  <section class="section section--muted" id="reviews">
+    <div class="container container--narrow">
+      <h2>Reviews</h2>
+      <ReviewsSection reviews={siteConfig.reviews ?? []} />
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container container--narrow">
+      <h2>Frequently asked questions</h2>
+      <Faq items={faqItems} />
+    </div>
+  </section>
+
+  <section class="section section--muted" id="contact">
+    <div class="container">
+      <h2>Contact</h2>
+      <ContactInfo />
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,21 @@
+---
+import type { ServiceItem } from '../config/site.schema';
+import ServiceCard from './ServiceCard.astro';
+
+export interface Props {
+  services: ServiceItem[];
+}
+const { services } = Astro.props;
+---
+
+<div class="service-grid">
+  {services.map((service) => <ServiceCard service={service} />)}
+</div>
+
+<style>
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: var(--space-4);
+  }
+</style>

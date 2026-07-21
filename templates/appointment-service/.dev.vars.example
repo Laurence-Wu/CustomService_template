@@ -1,0 +1,9 @@
+# This template has no on-demand API routes and therefore no Workers runtime secrets.
+#
+# PUBLIC_SITE_URL is NOT a Workers runtime binding — it's a plain build-time environment
+# variable read by astro.config.mjs (see the top of that file). Set it in your shell, in
+# CI, or in Cloudflare Workers Builds' build-time environment variables, e.g.:
+#
+#   PUBLIC_SITE_URL=https://your-real-domain.example npm run build
+#
+# There is nothing to copy into a real .dev.vars file for this project at this time.

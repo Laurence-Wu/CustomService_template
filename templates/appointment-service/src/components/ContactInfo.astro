@@ -1,0 +1,46 @@
+---
+import { siteConfig } from '../config/site.config';
+import { telHref, mailtoHref } from '../lib/format';
+---
+
+<div class="contact-info">
+  <div>
+    <h3>Reach us directly</h3>
+    <p>
+      <a class="button button--primary" href={telHref(siteConfig.publicPhone)}
+        >Call {siteConfig.publicPhone}</a
+      >
+    </p>
+    <p>
+      <a href={mailtoHref(siteConfig.publicEmail)}>{siteConfig.publicEmail}</a>
+    </p>
+  </div>
+  <div>
+    <h3>Location &amp; service area</h3>
+    {
+      siteConfig.address && (
+        <p>
+          {siteConfig.address.streetAddress}
+          <br />
+          {siteConfig.address.addressLocality}, {siteConfig.address.addressRegion}{' '}
+          {siteConfig.address.postalCode}
+        </p>
+      )
+    }
+    <p>{siteConfig.serviceAreaNote}</p>
+  </div>
+</div>
+
+<style>
+  .contact-info {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 55rem) {
+    .contact-info {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,40 @@
+---
+export interface Props {
+  points: string[];
+}
+const { points } = Astro.props;
+---
+
+<ul class="trust-summary">
+  {
+    points.map((point) => (
+      <li>
+        <span aria-hidden="true">&check;</span>
+        {point}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .trust-summary {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+  }
+
+  .trust-summary li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-weight: 600;
+    color: var(--color-secondary);
+  }
+
+  .trust-summary span {
+    color: var(--color-accent);
+  }
+</style>

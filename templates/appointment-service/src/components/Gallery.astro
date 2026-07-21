@@ -1,0 +1,44 @@
+---
+export interface GalleryImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+export interface Props {
+  images: GalleryImage[];
+}
+const { images } = Astro.props;
+---
+
+<!-- A plain responsive grid, not a carousel: every image is visible and reachable without
+     relying on autoplay, timed transitions, or JavaScript. -->
+<div class="gallery">
+  {
+    images.map((image, index) => (
+      <img
+        src={image.src}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
+        loading={index === 0 ? 'eager' : 'lazy'}
+      />
+    ))
+  }
+</div>
+
+<style>
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: var(--space-3);
+  }
+
+  .gallery img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+  }
+</style>

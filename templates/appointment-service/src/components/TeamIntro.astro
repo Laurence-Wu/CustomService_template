@@ -1,0 +1,42 @@
+---
+export interface Props {
+  heading: string;
+  body: string;
+}
+const { heading, body } = Astro.props;
+---
+
+<div class="team-intro">
+  <img
+    src="/images/gallery-barbershop-interior.jpg"
+    alt="Interior of a barbershop with chairs, mirrors, and hanging portraits"
+    width="960"
+    height="640"
+    loading="lazy"
+  />
+  <div>
+    <h2>{heading}</h2>
+    <p>{body}</p>
+  </div>
+</div>
+
+<style>
+  .team-intro {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    align-items: center;
+  }
+
+  .team-intro img {
+    border-radius: var(--radius-lg);
+    width: 100%;
+    height: auto;
+  }
+
+  @media (min-width: 55rem) {
+    .team-intro {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
