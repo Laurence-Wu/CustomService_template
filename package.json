@@ -1,0 +1,18 @@
+{
+  "name": "localbiz-web-kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Starter kit for local-business Astro sites on Cloudflare Workers: restaurant template, appointment-service template, and an agency portfolio site.",
+  "scripts": {
+    "dev:restaurant": "npm --prefix templates/restaurant run dev",
+    "dev:service": "npm --prefix templates/appointment-service run dev",
+    "dev:portfolio": "npm --prefix portfolio run dev",
+    "build:all": "npm --prefix templates/restaurant run build && npm --prefix templates/appointment-service run build && npm --prefix portfolio run build",
+    "validate:fast": "npm --prefix templates/restaurant run validate:fast && npm --prefix templates/appointment-service run validate:fast && npm --prefix portfolio run validate:fast",
+    "validate:full": "npm --prefix templates/restaurant run validate:full && npm --prefix templates/appointment-service run validate:full && npm --prefix portfolio run validate:full",
+    "validate": "npm run validate:full"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

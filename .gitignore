@@ -1,0 +1,28 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+.astro/
+.wrangler/
+
+# env / secrets
+.dev.vars
+.env
+.env.*
+!.env.example
+
+# test artifacts
+playwright-report/
+test-results/
+coverage/
+
+# editor / OS
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+
+# logs
+npm-debug.log*
+*.log
