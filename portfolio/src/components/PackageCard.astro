@@ -35,10 +35,16 @@ const { pkg } = Astro.props;
   }
 
   .package-card__badge {
-    color: var(--color-accent);
+    /* Filled badge (dark text on the accent background), not accent-colored text on white —
+       the latter fails WCAG AA contrast (caught by the automated axe check in tests/e2e). */
+    display: inline-block;
+    background: var(--color-accent);
+    color: var(--color-secondary);
     font-weight: 700;
     font-size: var(--font-size-sm);
     margin: 0;
+    padding: 0.15em 0.6em;
+    border-radius: var(--radius-sm);
     text-transform: uppercase;
     letter-spacing: 0.04em;
   }
