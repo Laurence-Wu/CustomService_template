@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import MenuList from '../components/MenuList.astro';
+import Gallery from '../components/Gallery.astro';
+import HoursLocation from '../components/HoursLocation.astro';
+import Faq from '../components/Faq.astro';
+import ContactInfo from '../components/ContactInfo.astro';
+import { siteConfig } from '../config/site.config';
+import { buildRestaurantJsonLd } from '../lib/structured-data';
+
+const featuredItems = siteConfig.menu.filter((item) => item.featured);
+
+const galleryImages = [
+  {
+    src: '/images/gallery-sandwich-fries.jpg',
+    alt: 'A grilled sandwich served with a side of French fries',
+    width: 960,
+    height: 720,
+  },
+  {
+    src: '/images/gallery-grilled-cheese-soup.jpg',
+    alt: 'A grilled cheese sandwich cut in half',
+    width: 960,
+    height: 758,
+  },
+  {
+    src: '/images/gallery-fries-basket.jpg',
+    alt: 'A basket of hand-cut fries',
+    width: 960,
+    height: 720,
+  },
+  {
+    src: '/images/gallery-lemonade.jpg',
+    alt: 'A glass of cold lemonade',
+    width: 960,
+    height: 1280,
+  },
+];
+
+const faqItems = [
+  {
+    question: 'Do you take orders ahead of time?',
+    answer:
+      'Yes — use the "Order Ahead" button to place an order for pickup at whichever stop we\'re at that day.',
+  },
+  {
+    question: 'Where will you be today?',
+    answer: "Check the schedule below — we're at a different spot most days of the week.",
+  },
+  {
+    question: 'Do you take cards?',
+    answer: 'Yes, we accept all major cards and contactless payment at the cart.',
+  },
+  {
+    question: 'Can you cater a private event?',
+    answer:
+      'Yes, for small and mid-size groups. See the Catering & Events section below to get a quote.',
+  },
+];
+
+const jsonLd = buildRestaurantJsonLd(siteConfig);
+---
+
+<BaseLayout title={siteConfig.seo.title} description={siteConfig.seo.description} jsonLd={jsonLd}>
+  <Hero />
+
+  <section class="section">
+    <div class="container">
+      <h2>Featured today</h2>
+      <MenuList items={featuredItems} />
+      <p><a href="/menu">See the full menu &rarr;</a></p>
+    </div>
+  </section>
+
+  <section class="section section--muted">
+    <div class="container container--narrow">
+      <h2>Our story</h2>
+      <p>{siteConfig.fullDescription}</p>
+    </div>
+  </section>
+
+  <section class="section" id="gallery">
+    <div class="container">
+      <h2>Gallery</h2>
+      <Gallery images={galleryImages} />
+    </div>
+  </section>
+
+  <section class="section section--muted" id="hours-location">
+    <div class="container">
+      <h2>Hours &amp; location</h2>
+      <HoursLocation />
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container container--narrow">
+      <h2>Frequently asked questions</h2>
+      <Faq items={faqItems} />
+    </div>
+  </section>
+
+  <section class="section section--muted" id="contact">
+    <div class="container">
+      <h2>Contact</h2>
+      <ContactInfo />
+    </div>
+  </section>
+</BaseLayout>

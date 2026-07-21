@@ -1,0 +1,23 @@
+---
+export interface Props {
+  message: string;
+}
+const { message } = Astro.props;
+---
+
+<div class="announcement-bar" role="note">
+  <p class="container">{message}</p>
+</div>
+
+<style>
+  .announcement-bar {
+    background: var(--color-secondary);
+    color: var(--color-primary-contrast);
+  }
+  .announcement-bar p {
+    margin: 0;
+    padding-block: var(--space-1);
+    font-size: var(--font-size-sm);
+    text-align: center;
+  }
+</style>

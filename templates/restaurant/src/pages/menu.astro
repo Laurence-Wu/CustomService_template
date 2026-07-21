@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MenuList from '../components/MenuList.astro';
+import { siteConfig } from '../config/site.config';
+
+const title = `Menu | ${siteConfig.businessName}`;
+const description = `The full menu at ${siteConfig.businessName}: ${siteConfig.shortDescription}`;
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="section">
+    <div class="container">
+      <h1>Menu</h1>
+      <p class="field-hint">
+        Dietary tags are shown on each item. Ask at the cart about substitutions.
+      </p>
+      <MenuList items={siteConfig.menu} groupByCategory />
+    </div>
+  </section>
+</BaseLayout>

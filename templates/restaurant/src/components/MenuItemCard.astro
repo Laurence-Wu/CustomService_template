@@ -1,0 +1,86 @@
+---
+import type { MenuItem } from '../config/site.schema';
+import { formatPrice } from '../lib/format';
+
+export interface Props {
+  item: MenuItem;
+}
+const { item } = Astro.props;
+
+const DIETARY_LABELS: Record<string, string> = {
+  vegetarian: 'Vegetarian',
+  vegan: 'Vegan',
+  'gluten-free': 'Gluten-free',
+  spicy: 'Spicy',
+  'contains-nuts': 'Contains nuts',
+};
+---
+
+<article class="menu-item">
+  {item.image && <img src={item.image} alt="" width="400" height="300" loading="lazy" />}
+  <div class="menu-item__body">
+    <div class="menu-item__heading">
+      <h3>{item.name}</h3>
+      <span class="menu-item__price">{formatPrice(item.price)}</span>
+    </div>
+    {item.description && <p>{item.description}</p>}
+    {
+      item.dietaryTags && item.dietaryTags.length > 0 && (
+        <ul class="menu-item__tags">
+          {item.dietaryTags.map((tag) => (
+            <li class="tag">{DIETARY_LABELS[tag] ?? tag}</li>
+          ))}
+        </ul>
+      )
+    }
+    {item.availabilityNote && <p class="field-hint">{item.availabilityNote}</p>}
+  </div>
+</article>
+
+<style>
+  .menu-item {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .menu-item img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .menu-item__body {
+    padding: var(--space-3);
+  }
+
+  .menu-item__heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-2);
+  }
+
+  .menu-item__heading h3 {
+    margin: 0;
+    font-size: var(--font-size-md);
+  }
+
+  .menu-item__price {
+    font-weight: 700;
+    color: var(--color-primary);
+    white-space: nowrap;
+  }
+
+  .menu-item__tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    margin: var(--space-2) 0 0;
+    padding: 0;
+  }
+</style>

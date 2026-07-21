@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../config/site.config';
+
+const credits = [
+  {
+    file: 'Hero and social preview photo',
+    title: 'Food truck in London',
+    url: 'https://commons.wikimedia.org/wiki/File:Food_truck_in_London.jpg',
+    author: 'Oxfordian Kissuth',
+    license: 'CC BY-SA 3.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  {
+    file: 'Gallery photo',
+    title: 'Brisket and grilled cheese sandwich with a side of French fries',
+    url: 'https://commons.wikimedia.org/wiki/File:Brisket_and_grilled_cheese_sandwich_with_a_side_of_French_fries.jpg',
+    author: 'Ser Amantio di Nicolao',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  {
+    file: 'Gallery photo',
+    title: 'Grilled cheese sandwich with roasted tomato soup',
+    url: 'https://commons.wikimedia.org/wiki/File:Grilled_cheese_sandwich_with_roasted_tomato_soup.jpg',
+    author: 'jeffreyw',
+    license: 'CC BY 2.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  {
+    file: 'Gallery photo',
+    title: 'Basket of French Fries',
+    url: 'https://commons.wikimedia.org/wiki/File:Basket_of_French_Fries.JPG',
+    author: 'Ceeseven',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  {
+    file: 'Gallery photo',
+    title: 'Glass of lemonade',
+    url: 'https://commons.wikimedia.org/wiki/File:Glass_of_lemonade.jpg',
+    author: 'Lemur12',
+    license: 'CC BY 3.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/3.0',
+  },
+];
+---
+
+<BaseLayout
+  title={`Photo credits | ${siteConfig.businessName}`}
+  description="Attribution for the photographs used on this site."
+>
+  <section class="section">
+    <div class="container container--narrow">
+      <h1>Photo credits</h1>
+      <p>
+        This is a template demo site. Its photographs are real, properly licensed photos from
+        Wikimedia Commons, stored locally rather than hotlinked. Attribution for each is below, as
+        required by the Creative Commons license each photo was published under.
+      </p>
+      <ul>
+        {
+          credits.map((credit) => (
+            <li>
+              {credit.file}: <q>{credit.title}</q> by {credit.author}, licensed under{' '}
+              <a href={credit.licenseUrl}>{credit.license}</a>.{' '}
+              <a href={credit.url}>Source on Wikimedia Commons</a>.
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

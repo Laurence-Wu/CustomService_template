@@ -1,0 +1,52 @@
+---
+import type { MenuItem } from '../config/site.schema';
+import MenuItemCard from './MenuItemCard.astro';
+
+export interface Props {
+  items: MenuItem[];
+  groupByCategory?: boolean;
+}
+const { items, groupByCategory = false } = Astro.props;
+
+const categories = groupByCategory ? [...new Set(items.map((item) => item.category))] : [];
+---
+
+{
+  groupByCategory ? (
+    categories.map((category) => (
+      <div class="menu-category">
+        <h3 class="menu-category__title">{category}</h3>
+        <div class="menu-grid">
+          {items
+            .filter((item) => item.category === category)
+            .map((item) => (
+              <MenuItemCard item={item} />
+            ))}
+        </div>
+      </div>
+    ))
+  ) : (
+    <div class="menu-grid">
+      {items.map((item) => (
+        <MenuItemCard item={item} />
+      ))}
+    </div>
+  )
+}
+
+<style>
+  .menu-category {
+    margin-bottom: var(--space-6);
+  }
+  .menu-category__title {
+    border-bottom: 2px solid var(--color-accent);
+    padding-bottom: var(--space-1);
+    display: inline-block;
+  }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: var(--space-4);
+    margin-top: var(--space-3);
+  }
+</style>

@@ -1,0 +1,97 @@
+---
+import { siteConfig } from '../config/site.config';
+import { formatDayLabel, formatHoursRange } from '../lib/format';
+
+const scheduleByDay = new Map((siteConfig.weeklySchedule ?? []).map((entry) => [entry.day, entry]));
+---
+
+<div class="hours-location">
+  <div>
+    <h3>Hours</h3>
+    <table class="hours-table">
+      <caption class="visually-hidden">Weekly opening hours</caption>
+      <tbody>
+        {
+          siteConfig.openingHours.map((entry) => (
+            <tr>
+              <th scope="row">{formatDayLabel(entry.day)}</th>
+              <td>{formatHoursRange(entry)}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+    {
+      siteConfig.priceRange && (
+        <p class="field-hint">Typical price range: {siteConfig.priceRange}</p>
+      )
+    }
+  </div>
+
+  {
+    siteConfig.locationMode === 'weekly-schedule' && (
+      <div>
+        <h3>This week's schedule</h3>
+        <table class="hours-table">
+          <caption class="visually-hidden">Weekly cart location schedule</caption>
+          <tbody>
+            {siteConfig.openingHours
+              .filter((entry) => !entry.closed)
+              .map((entry) => (
+                <tr>
+                  <th scope="row">{formatDayLabel(entry.day)}</th>
+                  <td>{scheduleByDay.get(entry.day)?.location ?? 'Location TBD'}</td>
+                </tr>
+              ))}
+          </tbody>
+        </table>
+      </div>
+    )
+  }
+
+  {
+    siteConfig.locationMode === 'fixed' && siteConfig.address && (
+      <div>
+        <h3>Location</h3>
+        <p>
+          {siteConfig.address.streetAddress}
+          <br />
+          {siteConfig.address.addressLocality}, {siteConfig.address.addressRegion}{' '}
+          {siteConfig.address.postalCode}
+        </p>
+        {siteConfig.directionsUrl && (
+          <a class="button button--secondary" href={siteConfig.directionsUrl}>
+            Get directions
+          </a>
+        )}
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .hours-location {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  .hours-table {
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 28rem;
+  }
+
+  .hours-table th,
+  .hours-table td {
+    text-align: left;
+    padding: var(--space-1) var(--space-2);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  @media (min-width: 55rem) {
+    .hours-location {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,39 @@
+---
+import { siteConfig } from '../config/site.config';
+import { telHref, mailtoHref } from '../lib/format';
+---
+
+<div class="contact-info">
+  <div>
+    <h3>Reach us directly</h3>
+    <p>
+      <a class="button button--primary" href={telHref(siteConfig.publicPhone)}
+        >Call {siteConfig.publicPhone}</a
+      >
+    </p>
+    <p>
+      <a href={mailtoHref(siteConfig.publicEmail)}>{siteConfig.publicEmail}</a>
+    </p>
+  </div>
+  <div>
+    <h3>Catering &amp; events</h3>
+    <p>
+      Planning an office lunch or a private event? {siteConfig.businessName} caters small and mid-size
+      groups. Call or email with your date, headcount, and location to get a quote.
+    </p>
+  </div>
+</div>
+
+<style>
+  .contact-info {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 55rem) {
+    .contact-info {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

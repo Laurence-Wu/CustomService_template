@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="logoTitle">
+  <title id="logoTitle">Rolling Skillet logo</title>
+  <circle cx="32" cy="32" r="32" fill="#C1440E" />
+  <circle cx="29" cy="34" r="15" fill="none" stroke="#FBF3E7" stroke-width="4" />
+  <line x1="41" y1="23" x2="52" y2="12" stroke="#FBF3E7" stroke-width="4" stroke-linecap="round" />
+</svg>
