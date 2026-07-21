@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { siteConfig } from '../../config/site.config';
+---
+
+<BaseLayout
+  title={`Thanks — we got it | ${siteConfig.businessName}`}
+  description="Your audit request was received."
+>
+  <section class="section">
+    <div class="container container--narrow">
+      <div class="banner banner--success" role="status">
+        <h1>Thanks — we got your request</h1>
+        <p>We'll reply by email within one business day with your free audit.</p>
+      </div>
+      <p><a href="/">Back to the homepage</a></p>
+    </div>
+  </section>
+</BaseLayout>

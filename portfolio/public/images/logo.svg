@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="logoTitle">
+  <title id="logoTitle">Fieldstone Web Studio logo</title>
+  <circle cx="32" cy="32" r="32" fill="#0E7C86" />
+  <rect x="16" y="36" width="32" height="8" rx="4" fill="#F2A93B" />
+  <rect x="20" y="26" width="24" height="8" rx="4" fill="#FAFAF9" />
+  <rect x="24" y="16" width="16" height="8" rx="4" fill="#F2A93B" />
+</svg>

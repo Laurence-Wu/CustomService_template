@@ -1,0 +1,213 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DemoCard from '../components/DemoCard.astro';
+import PackageCard from '../components/PackageCard.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import Faq from '../components/Faq.astro';
+import AuditRequestForm from '../components/AuditRequestForm.astro';
+import { siteConfig } from '../config/site.config';
+import { buildPortfolioJsonLd } from '../lib/structured-data';
+import { telHref, mailtoHref } from '../lib/format';
+
+const problems = [
+  "Your only web presence is a social media profile, and it doesn't show hours, menu, or services clearly.",
+  'Getting a website built usually means an open-ended project with an unclear timeline and price.',
+  "You don't need a custom web app — you need a fast, accurate, working site that people can actually use on a phone.",
+];
+
+const deliverables = [
+  'A complete site built from a proven, accessible template (restaurant or appointment-service)',
+  'Your business info, hours, menu or services, and photos, all set up correctly',
+  'Mobile-responsive layout, fast load times, and correct SEO basics (titles, descriptions, sitemap)',
+  'Deployed and live on Cloudflare, on your domain',
+];
+
+const exclusions = [
+  'No custom ordering, booking, or payment systems — those stay on the external platforms you already use',
+  'No CMS, database, or user accounts',
+  'No copywriting or professional photography (bring your own, or we can point you to what to gather)',
+  'No ongoing marketing, ads, or SEO campaign management',
+];
+
+const processSteps = [
+  {
+    title: 'Day 1: audit & content',
+    description:
+      "We review what you send us — business details, hours, menu or services, photos — and flag anything that's missing.",
+  },
+  {
+    title: 'Day 2: build',
+    description:
+      'The site gets built from the matching template with your real content, then checked against our validation and accessibility pass.',
+  },
+  {
+    title: 'Day 3: launch',
+    description:
+      'We deploy it to Cloudflare on your domain and walk you through what you own and how to update it.',
+  },
+];
+
+const faqItems = [
+  {
+    question: "What if I need something the templates don't support, like online ordering?",
+    answer:
+      "The sprint links out to whatever external ordering, booking, or payment platform you already use (or want to use) — it doesn't replace it. If you need a custom system built, that's a different, larger project.",
+  },
+  {
+    question: 'Do you write the content for me?',
+    answer:
+      "Not in this fixed-scope sprint — you provide the business details, menu/services, and photos, and we build the site around them. We'll tell you exactly what to gather before we start.",
+  },
+  {
+    question: 'What happens after the 72 hours?',
+    answer:
+      "You own the deployed site and the domain. The Sprint + Care Plan package adds ongoing monthly updates if you'd rather not touch it yourself.",
+  },
+  {
+    question: 'Can I see a real example first?',
+    answer:
+      "Yes — see the two concept demos above. Neither is a real client; both show the actual template you'd get.",
+  },
+];
+
+const jsonLd = buildPortfolioJsonLd(siteConfig);
+---
+
+<BaseLayout title={siteConfig.seo.title} description={siteConfig.seo.description} jsonLd={jsonLd}>
+  <section class="section hero">
+    <div class="container">
+      <h1>{siteConfig.shortDescription}</h1>
+      <p class="hero__tagline">
+        A fixed-scope, fixed-price website sprint for local restaurants, food carts, and
+        appointment-based service businesses — built from a proven template, not from scratch.
+      </p>
+      <a class="button button--primary" href={siteConfig.primaryCallToAction.href}>
+        {siteConfig.primaryCallToAction.label}
+      </a>
+    </div>
+  </section>
+
+  <section class="section section--muted" id="problem">
+    <div class="container container--narrow">
+      <h2>Who this is for</h2>
+      <p>
+        Local restaurants, food carts, and appointment-based service businesses that need a real
+        website — not a social media profile, and not a months-long custom build.
+      </p>
+      <h3>The problems this solves</h3>
+      <ul>
+        {problems.map((problem) => <li>{problem}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="demos">
+    <div class="container">
+      <h2>See the templates</h2>
+      <p>
+        Both of these are concept demos — fictional businesses built to show the real template, not
+        real clients.
+      </p>
+      <div class="demo-grid">
+        <DemoCard
+          title="Restaurant / food-cart template"
+          description="A weekly-schedule food cart with a full menu, gallery, and hours."
+          demoUrl={siteConfig.demoLinks.restaurantDemoUrl}
+          image="/images/demo-restaurant.jpg"
+          imageAlt="A food truck, representative of the restaurant template's style"
+          imageWidth={1280}
+          imageHeight={907}
+        />
+        <DemoCard
+          title="Appointment-service template"
+          description="A fixed-location barbershop with services, pricing, and a booking link."
+          demoUrl={siteConfig.demoLinks.serviceDemoUrl}
+          image="/images/demo-service.jpg"
+          imageAlt="A barber cutting hair, representative of the appointment-service template's style"
+          imageWidth={1280}
+          imageHeight={853}
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--muted">
+    <div class="container container--narrow">
+      <h2>What's included</h2>
+      <ul>
+        {deliverables.map((item) => <li>{item}</li>)}
+      </ul>
+      <h2>What's not included</h2>
+      <ul>
+        {exclusions.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>How it works</h2>
+      <ProcessSteps steps={processSteps} />
+    </div>
+  </section>
+
+  <section class="section section--muted" id="pricing">
+    <div class="container">
+      <h2>Pricing</h2>
+      <div class="package-grid">
+        {siteConfig.packages.map((pkg) => <PackageCard pkg={pkg} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container container--narrow">
+      <h2>Frequently asked questions</h2>
+      <Faq items={faqItems} />
+    </div>
+  </section>
+
+  <section class="section section--muted" id="contact">
+    <div class="container container--narrow">
+      <h2>Request a free audit</h2>
+      <p>
+        Tell us about your business and (if you have one) your current website, and we'll send back
+        a short, specific audit of what a sprint would fix.
+      </p>
+      <AuditRequestForm />
+      <p class="field-hint">
+        Prefer to talk first? Call <a href={telHref(siteConfig.publicPhone)}
+          >{siteConfig.publicPhone}</a
+        >
+        or email <a href={mailtoHref(siteConfig.publicEmail)}>{siteConfig.publicEmail}</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    text-align: center;
+    padding-block: var(--space-7);
+  }
+
+  .hero h1 {
+    max-width: 40ch;
+    margin-inline: auto;
+  }
+
+  .hero__tagline {
+    max-width: 55ch;
+    margin: var(--space-3) auto var(--space-4);
+    color: var(--color-muted);
+    font-size: var(--font-size-md);
+  }
+
+  .demo-grid,
+  .package-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+  }
+</style>

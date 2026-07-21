@@ -1,0 +1,26 @@
+# Workers RUNTIME secrets/vars for the one on-demand route, src/pages/api/contact.ts.
+# Read at request time via `import { env } from 'cloudflare:workers'`.
+#
+# Copy this file to `.dev.vars` (gitignored) and fill in real values for local development.
+# In CI, preview, and production, these are set via `wrangler secret put` / the Cloudflare
+# dashboard's per-environment "Variables and Secrets" — never committed.
+#
+# Cloudflare's official Turnstile TEST keys (safe to use here, and used by the automated tests):
+#   always-pass secret: 1x0000000000000000000000000000000AA
+#   always-fail secret:  2x0000000000000000000000000000000AA
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+
+# Real value from your Resend account. In development/preview/ci, DEPLOY_ENV below already
+# forces the mock transport, so this can be left as a placeholder except in a real production
+# deployment.
+RESEND_API_KEY=
+
+# Where audit-request emails are delivered, and what address they appear to come from.
+CONTACT_TO_EMAIL=owner@example.com
+CONTACT_FROM_EMAIL=noreply@example.com
+CONTACT_SUBJECT_PREFIX=[Audit request]
+
+# One of: development | ci | preview | production. Real email is only ever sent when this is
+# exactly "production" — every other value (including typos) forces the mock transport, so
+# preview deployments can never reach a real client inbox.
+DEPLOY_ENV=development

@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../config/site.config';
+
+const credits = [
+  {
+    file: 'Hero and social preview photo',
+    title: 'Laptop on a desk',
+    url: 'https://commons.wikimedia.org/wiki/File:Laptop_on_a_desk_(Unsplash).jpg',
+    author: 'Aleksi Tappura',
+    license: 'CC0 1.0 (public domain dedication)',
+    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+  },
+  {
+    file: 'Restaurant-template demo card photo',
+    title: 'Food truck in London',
+    url: 'https://commons.wikimedia.org/wiki/File:Food_truck_in_London.jpg',
+    author: 'Oxfordian Kissuth',
+    license: 'CC BY-SA 3.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  {
+    file: 'Appointment-service-template demo card photo',
+    title: 'Barber cutting hair',
+    url: 'https://commons.wikimedia.org/wiki/File:Barber_cutting_hair_(3749541180).jpg',
+    author: 'Greg Willis',
+    license: 'CC BY-SA 2.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0',
+  },
+];
+---
+
+<BaseLayout
+  title={`Photo credits | ${siteConfig.businessName}`}
+  description="Attribution for the photographs used on this site."
+>
+  <section class="section">
+    <div class="container container--narrow">
+      <h1>Photo credits</h1>
+      <p>
+        Every photo on this site is real, properly licensed, and stored locally rather than
+        hotlinked. Attribution for each is below, as required by the Creative Commons license each
+        photo was published under.
+      </p>
+      <ul>
+        {
+          credits.map((credit) => (
+            <li>
+              {credit.file}: <q>{credit.title}</q> by {credit.author}, licensed under{' '}
+              <a href={credit.licenseUrl}>{credit.license}</a>.{' '}
+              <a href={credit.url}>Source on Wikimedia Commons</a>.
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

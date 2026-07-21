@@ -1,0 +1,75 @@
+---
+// PUBLIC_TURNSTILE_SITE_KEY is a build-time PUBLIC_ var (Vite/Astro convention, from .env —
+// distinct from the runtime secrets in .dev.vars that only on-demand routes can read). It's
+// safe to embed directly in this prerendered page's HTML.
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+---
+
+<div id="contact-status-banner" class="banner banner--error" role="alert" hidden>
+  Something didn't go through — please check your details below and try again, or call us directly
+  instead.
+</div>
+
+<form method="post" action="/api/contact" class="audit-form">
+  <div class="field">
+    <label for="name">Name</label>
+    <input
+      type="text"
+      id="name"
+      name="name"
+      required
+      minlength="2"
+      maxlength="100"
+      autocomplete="name"
+    />
+  </div>
+
+  <div class="field">
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" required autocomplete="email" />
+  </div>
+
+  <div class="field">
+    <label for="phone">Phone <span class="field-hint">(optional)</span></label>
+    <input type="tel" id="phone" name="phone" maxlength="20" autocomplete="tel" />
+  </div>
+
+  <div class="field">
+    <label for="currentWebsiteUrl">
+      Current website <span class="field-hint"
+        >(optional — leave blank if you don't have one yet)</span
+      >
+    </label>
+    <input
+      type="text"
+      id="currentWebsiteUrl"
+      name="currentWebsiteUrl"
+      maxlength="200"
+      placeholder="https://"
+    />
+  </div>
+
+  <div class="field">
+    <label for="message">What do you need?</label>
+    <textarea id="message" name="message" required minlength="10" maxlength="2000" rows="5"
+    ></textarea>
+  </div>
+
+  <!-- Honeypot: hidden from sighted users via CSS (not display:none, so simple bots that
+       ignore CSS still see and fill an input), out of the tab order, never legitimately filled
+       by a real visitor. -->
+  <div class="honeypot-field" aria-hidden="true">
+    <label for="company">Company</label>
+    <input type="text" id="company" name="company" tabindex="-1" autocomplete="off" />
+  </div>
+
+  {turnstileSiteKey && <div class="cf-turnstile" data-sitekey={turnstileSiteKey} />}
+
+  <button type="submit" class="button button--primary">Request my free audit</button>
+</form>
+
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer is:inline></script>
+
+<!-- A genuine static file (public/scripts/contact-status.js), not bundled inline by Astro — see
+     that file for why: it keeps the site's strict script-src CSP free of 'unsafe-inline'. -->
+<script src="/scripts/contact-status.js" type="module" is:inline></script>

@@ -1,0 +1,66 @@
+---
+import type { PackageOption } from '../config/site.schema';
+
+export interface Props {
+  pkg: PackageOption;
+}
+const { pkg } = Astro.props;
+---
+
+<article class={`package-card ${pkg.featured ? 'package-card--featured' : ''}`}>
+  {pkg.featured && <p class="package-card__badge">Most requested</p>}
+  <h3>{pkg.name}</h3>
+  <p class="package-card__price">{pkg.priceDisplay}</p>
+  <p class="field-hint">{pkg.turnaroundDays}-day turnaround</p>
+  <ul class="package-card__features">
+    {pkg.features.map((feature) => <li>{feature}</li>)}
+  </ul>
+  <a class="button button--primary" href="#contact">Request a free audit</a>
+</article>
+
+<style>
+  .package-card {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .package-card--featured {
+    border-color: var(--color-accent);
+    box-shadow: var(--shadow-md);
+  }
+
+  .package-card__badge {
+    color: var(--color-accent);
+    font-weight: 700;
+    font-size: var(--font-size-sm);
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .package-card h3 {
+    margin: 0;
+  }
+
+  .package-card__price {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--color-primary);
+    margin: 0;
+  }
+
+  .package-card__features {
+    margin: 0;
+    padding-left: 1.1em;
+    flex-grow: 1;
+  }
+
+  .package-card__features li {
+    margin-bottom: var(--space-1);
+  }
+</style>
