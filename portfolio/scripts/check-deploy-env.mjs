@@ -1,6 +1,14 @@
 #!/usr/bin/env node
-// Guards `npm run predeploy` against shipping the placeholder domain or an unconfigured
-// contact form. Unlike the two template projects, this one has real runtime secrets to check.
+// Guards `npm run predeploy`. This script runs at BUILD time (e.g. inside Cloudflare Workers
+// Builds' build step), where only PUBLIC_* build-time variables are guaranteed to be exposed as
+// process.env — Workers runtime secrets (TURNSTILE_SECRET_KEY, RESEND_API_KEY, CONTACT_TO_EMAIL,
+// CONTACT_FROM_EMAIL, CONTACT_SUBJECT_PREFIX) are NOT available here and this script must not
+// assume otherwise. Their presence is instead enforced at deploy time by Wrangler's own
+// `secrets.required` declaration in wrangler.jsonc (per environment) — `wrangler deploy` /
+// `wrangler versions upload` refuse to proceed if a required secret isn't configured on the
+// target Worker. DEPLOY_ENV is likewise no longer checked here: it's a plain, non-secret `vars`
+// value committed per environment in wrangler.jsonc, not something predeploy can meaningfully
+// validate at build time.
 
 const PLACEHOLDER_SITE_URL = 'https://example.com';
 
@@ -14,27 +22,11 @@ if (!siteUrl || siteUrl === PLACEHOLDER_SITE_URL) {
   );
 }
 
-if (process.env.DEPLOY_ENV !== 'production') {
+if (!process.env.PUBLIC_TURNSTILE_SITE_KEY) {
   problems.push(
-    `DEPLOY_ENV is "${process.env.DEPLOY_ENV ?? '(unset)'}", not "production". This is a safety ` +
-      'gate, not just a formality: only DEPLOY_ENV=production sends real email through Resend. ' +
-      'Set DEPLOY_ENV=production for the actual deploy step (e.g. via `wrangler secret put ' +
-      'DEPLOY_ENV` or the Cloudflare dashboard) once you mean it.',
+    'PUBLIC_TURNSTILE_SITE_KEY is not set. This is a build-time value baked into the static ' +
+      "HTML — the contact form's Turnstile widget will not render without it.",
   );
-}
-
-const requiredContactVars = [
-  'PUBLIC_TURNSTILE_SITE_KEY',
-  'TURNSTILE_SECRET_KEY',
-  'RESEND_API_KEY',
-  'CONTACT_TO_EMAIL',
-  'CONTACT_FROM_EMAIL',
-  'CONTACT_SUBJECT_PREFIX',
-];
-for (const name of requiredContactVars) {
-  if (!process.env[name]) {
-    problems.push(`${name} is not set — the contact form cannot work in production without it.`);
-  }
 }
 
 if (problems.length > 0) {
@@ -47,5 +39,10 @@ if (problems.length > 0) {
 }
 
 console.log(
-  'predeploy check passed: PUBLIC_SITE_URL, DEPLOY_ENV, and contact-form vars are all set.',
+  'predeploy check passed: build-time values (PUBLIC_SITE_URL, PUBLIC_TURNSTILE_SITE_KEY) look real, not placeholders.',
+);
+console.log(
+  'Runtime secrets (TURNSTILE_SECRET_KEY, RESEND_API_KEY, CONTACT_TO_EMAIL, CONTACT_FROM_EMAIL, ' +
+    "CONTACT_SUBJECT_PREFIX) aren't checked here — they're validated separately by Wrangler's " +
+    'secrets.required gate when `wrangler deploy` / `wrangler versions upload` actually runs.',
 );

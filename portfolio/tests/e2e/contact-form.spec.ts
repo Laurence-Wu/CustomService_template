@@ -19,6 +19,14 @@ test('valid submission redirects to the thank-you page', async ({ request, baseU
   });
   expect(response.status()).toBe(303);
   expect(response.headers().location).toContain('/contact/thank-you');
+  // Cloudflare's static-asset _headers file doesn't apply to this Worker-generated response —
+  // src/lib/contact/csp-static.ts's applyContactRouteSecurityHeaders() sets these manually.
+  const headers = response.headers();
+  expect(headers['x-frame-options']).toBe('DENY');
+  expect(headers['x-content-type-options']).toBe('nosniff');
+  expect(headers['referrer-policy']).toBe('strict-origin-when-cross-origin');
+  expect(headers['content-security-policy']).toContain("default-src 'self'");
+  expect(headers['strict-transport-security']).toContain('max-age=');
 });
 
 test('a filled honeypot redirects to the same thank-you page but is silently dropped', async ({
@@ -74,10 +82,15 @@ test('a missing Turnstile response redirects back with an error marker', async (
   expect(response.headers().location).toContain('submitted=error');
 });
 
-test('unsupported HTTP methods are rejected', async ({ request }) => {
+test('unsupported HTTP methods are rejected, with security headers still applied', async ({
+  request,
+}) => {
   const response = await request.get('/api/contact');
   expect(response.status()).toBe(405);
-  expect(response.headers().allow).toBe('POST');
+  const headers = response.headers();
+  expect(headers.allow).toBe('POST');
+  expect(headers['x-frame-options']).toBe('DENY');
+  expect(headers['content-security-policy']).toContain("default-src 'self'");
 });
 
 test('the error banner becomes visible after a redirected failure, via a real browser', async ({

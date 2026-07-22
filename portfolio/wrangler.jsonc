@@ -8,4 +8,59 @@
     "directory": "./dist/client",
     "not_found_handling": "404-page",
   },
+  // DEPLOY_ENV is a plain (non-secret) var, not a Wrangler secret — safe to commit. It's the
+  // hard gate in src/lib/contact/mailer.ts's resolveMailMode(): only "production" ever sends
+  // real email through Resend.
+  "vars": {
+    "DEPLOY_ENV": "development",
+  },
+  // Declares which Workers runtime secrets this project needs. `wrangler deploy` / `wrangler
+  // versions upload` refuse to proceed if a required secret isn't configured on the target
+  // Worker — this replaces the old approach of checking these in predeploy.mjs, which incorrectly
+  // assumed runtime secrets were visible as build-time env vars (see check-deploy-env.mjs).
+  "secrets": {
+    "required": [
+      "TURNSTILE_SECRET_KEY",
+      "RESEND_API_KEY",
+      "CONTACT_TO_EMAIL",
+      "CONTACT_FROM_EMAIL",
+      "CONTACT_SUBJECT_PREFIX",
+    ],
+  },
+  // Preview and production are separate named Wrangler environments, each with its own `name` —
+  // i.e. separate Worker services with separate, independent secrets stores. Preview's
+  // `secrets.required` deliberately omits RESEND_API_KEY: DEPLOY_ENV=preview always resolves to
+  // the mock mail transport (see resolveMailMode), so the preview Worker structurally never
+  // needs a real Resend key and none should ever be set on it.
+  "env": {
+    "preview": {
+      "name": "localbiz-portfolio-preview",
+      "vars": {
+        "DEPLOY_ENV": "preview",
+      },
+      "secrets": {
+        "required": [
+          "TURNSTILE_SECRET_KEY",
+          "CONTACT_TO_EMAIL",
+          "CONTACT_FROM_EMAIL",
+          "CONTACT_SUBJECT_PREFIX",
+        ],
+      },
+    },
+    "production": {
+      "name": "localbiz-portfolio",
+      "vars": {
+        "DEPLOY_ENV": "production",
+      },
+      "secrets": {
+        "required": [
+          "TURNSTILE_SECRET_KEY",
+          "RESEND_API_KEY",
+          "CONTACT_TO_EMAIL",
+          "CONTACT_FROM_EMAIL",
+          "CONTACT_SUBJECT_PREFIX",
+        ],
+      },
+    },
+  },
 }

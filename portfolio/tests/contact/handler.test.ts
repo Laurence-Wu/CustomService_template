@@ -139,4 +139,43 @@ describe('handleContactSubmission', () => {
     const outcome = await handleContactSubmission(makeRequest(validFields), deps);
     expect(outcome).toEqual({ kind: 'service-unavailable', phone: deps.businessPhone });
   });
+
+  it('accepts a legitimate same-origin POST from a preview-style workers.dev hostname', async () => {
+    // The route never hardcodes a fixed production domain — src/pages/api/contact.ts computes
+    // `expectedOrigin` as `new URL(request.url).origin` per request, so it must already work
+    // correctly for a Cloudflare Workers Builds preview deployment, not just the production
+    // custom domain. This locks that behavior in with a regression test rather than assuming it.
+    const previewOrigin = 'https://localbiz-portfolio-preview.my-subdomain.workers.dev';
+    const deps = makeDeps({ expectedOrigin: previewOrigin });
+    const request = new Request(`${previewOrigin}/api/contact`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded', Origin: previewOrigin },
+      body: makeForm(validFields).toString(),
+    });
+    const outcome = await handleContactSubmission(request, deps);
+    expect(outcome).toEqual({ kind: 'redirect', location: THANK_YOU_PATH });
+    expect(deps.sendEmail).toHaveBeenCalledTimes(1);
+  });
+
+  it('still rejects a mismatched Origin even when both hostnames look like legitimate Workers domains', async () => {
+    // Guards against accidentally weakening the check to "any *.workers.dev is fine" — it must
+    // still be an exact match against THIS deployment's own computed origin, not a pattern match.
+    const deps = makeDeps({
+      expectedOrigin: 'https://localbiz-portfolio-preview.my-subdomain.workers.dev',
+    });
+    const request = new Request(
+      'https://localbiz-portfolio-preview.my-subdomain.workers.dev/api/contact',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+          Origin: 'https://someone-elses-worker.other-subdomain.workers.dev',
+        },
+        body: makeForm(validFields).toString(),
+      },
+    );
+    const outcome = await handleContactSubmission(request, deps);
+    expect(outcome).toEqual({ kind: 'redirect', location: ERROR_PATH });
+    expect(deps.sendEmail).not.toHaveBeenCalled();
+  });
 });

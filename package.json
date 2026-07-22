@@ -8,8 +8,10 @@
     "dev:service": "npm --prefix templates/appointment-service run dev",
     "dev:portfolio": "npm --prefix portfolio run dev",
     "build:all": "npm --prefix templates/restaurant run build && npm --prefix templates/appointment-service run build && npm --prefix portfolio run build",
-    "validate:fast": "npm --prefix templates/restaurant run validate:fast && npm --prefix templates/appointment-service run validate:fast && npm --prefix portfolio run validate:fast",
-    "validate:full": "npm --prefix templates/restaurant run validate:full && npm --prefix templates/appointment-service run validate:full && npm --prefix portfolio run validate:full",
+    "check:consistency": "node scripts/check-consistency.mjs",
+    "test:scripts": "node --test scripts/*.test.mjs",
+    "validate:fast": "npm run check:consistency && npm run test:scripts && npm --prefix templates/restaurant run validate:fast && npm --prefix templates/appointment-service run validate:fast && npm --prefix portfolio run validate:fast",
+    "validate:full": "npm run check:consistency && npm run test:scripts && npm --prefix templates/restaurant run validate:full && npm --prefix templates/appointment-service run validate:full && npm --prefix portfolio run validate:full",
     "validate": "npm run validate:full"
   },
   "engines": {

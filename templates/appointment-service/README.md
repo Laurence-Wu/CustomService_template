@@ -33,8 +33,11 @@ of that file for why colors aren't injected automatically from the config object
 
 ## Local setup
 
+Use `npm ci` for normal setup (installs exactly what's in `package-lock.json`, deterministic).
+Reach for plain `npm install` only when you're intentionally adding or updating a dependency.
+
 ```
-npm install
+npm ci
 npm run dev
 ```
 

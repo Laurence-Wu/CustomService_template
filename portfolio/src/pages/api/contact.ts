@@ -10,7 +10,7 @@ import {
 import { verifyTurnstileToken } from '../../lib/contact/turnstile';
 import { sendViaResend, sendMock, resolveMailMode } from '../../lib/contact/mailer';
 import { hashSubmission } from '../../lib/contact/idempotency';
-import { CONTACT_ROUTE_CSP } from '../../lib/contact/csp-static';
+import { applyContactRouteSecurityHeaders } from '../../lib/contact/csp-static';
 import { siteConfig } from '../../config/site.config';
 
 // A synthetic same-origin-looking URL used only as a Cache API key namespace — never fetched.
@@ -32,10 +32,9 @@ const workersCache = (caches as unknown as { default: WorkersDefaultCache }).def
 
 /** Astro calls ALL only for methods without a dedicated export — i.e. everything but POST. */
 export const ALL: APIRoute = () => {
-  return new Response('Method not allowed', {
-    status: 405,
-    headers: { Allow: 'POST' },
-  });
+  const headers = new Headers({ Allow: 'POST' });
+  applyContactRouteSecurityHeaders(headers);
+  return new Response('Method not allowed', { status: 405, headers });
 };
 
 export const POST: APIRoute = async ({ request }) => {
@@ -45,18 +44,28 @@ export const POST: APIRoute = async ({ request }) => {
   const deps: ContactDeps = {
     verifyTurnstile: (token, remoteIp) =>
       verifyTurnstileToken(env.TURNSTILE_SECRET_KEY, token, remoteIp),
-    sendEmail: (payload) =>
-      mailMode === 'mock'
-        ? sendMock(payload)
-        : sendViaResend(
-            {
-              apiKey: env.RESEND_API_KEY,
-              toEmail: env.CONTACT_TO_EMAIL,
-              fromEmail: env.CONTACT_FROM_EMAIL,
-              subjectPrefix: env.CONTACT_SUBJECT_PREFIX,
-            },
-            payload,
-          ),
+    sendEmail: (payload) => {
+      if (mailMode === 'mock') {
+        return sendMock(payload);
+      }
+      // RESEND_API_KEY is only in `secrets.required` for the production environment (see
+      // wrangler.jsonc) — preview structurally may not have it set, hence the optional type.
+      // This branch should be unreachable in practice (mailMode only resolves to 'resend' when
+      // DEPLOY_ENV=production, and Wrangler refuses to deploy production without this secret),
+      // but if it ever is, fail safely into the existing 503 path rather than crash.
+      if (!env.RESEND_API_KEY) {
+        return Promise.resolve(false);
+      }
+      return sendViaResend(
+        {
+          apiKey: env.RESEND_API_KEY,
+          toEmail: env.CONTACT_TO_EMAIL,
+          fromEmail: env.CONTACT_FROM_EMAIL,
+          subjectPrefix: env.CONTACT_SUBJECT_PREFIX,
+        },
+        payload,
+      );
+    },
     businessPhone: siteConfig.publicPhone,
     expectedOrigin,
   };
@@ -86,13 +95,11 @@ export const POST: APIRoute = async ({ request }) => {
     return redirectResponse(request, outcome.location);
   }
 
+  const serviceUnavailableHeaders = new Headers({ 'Content-Type': 'text/html; charset=utf-8' });
+  applyContactRouteSecurityHeaders(serviceUnavailableHeaders);
   return new Response(renderServiceUnavailablePage(outcome.phone), {
     status: 503,
-    headers: {
-      'Content-Type': 'text/html; charset=utf-8',
-      'Content-Security-Policy': CONTACT_ROUTE_CSP,
-      'X-Content-Type-Options': 'nosniff',
-    },
+    headers: serviceUnavailableHeaders,
   });
 };
 
@@ -118,7 +125,9 @@ async function buildIdempotencyKey(request: Request): Promise<Request | undefine
 
 function redirectResponse(request: Request, location: string): Response {
   const url = new URL(location, request.url);
-  return new Response(null, { status: 303, headers: { Location: url.toString() } });
+  const headers = new Headers({ Location: url.toString() });
+  applyContactRouteSecurityHeaders(headers);
+  return new Response(null, { status: 303, headers });
 }
 
 function renderServiceUnavailablePage(phone: string): string {
